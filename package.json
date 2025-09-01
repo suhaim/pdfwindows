@@ -9,7 +9,7 @@
     "copy-files": "node scripts/copy-files.js",
     "test": "jest",
     "lint": "eslint src/**/*.ts",
-    "package": "electron-builder"
+    "package": "electron-builder --publish never"
   },
   "keywords": [
     "pdf",
