@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+    <title>PDF Manipulator Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>PDF Manipulator Pro</h1>
+            <p class="subtitle">Professional PDF editing made simple</p>
+        </header>
+
+        <main class="main-content">
+            <div class="drop-zone" id="dropZone">
+                <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <p>Drop PDF files here or click to browse</p>
+                <button class="browse-btn" id="browseBtn">Browse Files</button>
+            </div>
+
+            <div class="operations-grid" id="operationsGrid" style="display: none;">
+                <div class="operation-card" data-operation="rotate">
+                    <svg class="operation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <h3>Rotate Pages</h3>
+                    <p>Rotate individual or all pages</p>
+                </div>
+
+                <div class="operation-card" data-operation="extract">
+                    <svg class="operation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    <h3>Extract Pages</h3>
+                    <p>Extract specific pages from PDF</p>
+                </div>
+
+                <div class="operation-card" data-operation="merge">
+                    <svg class="operation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 2v20l8-6 8 6V2z"></path>
+                    </svg>
+                    <h3>Merge PDFs</h3>
+                    <p>Combine multiple PDFs into one</p>
+                </div>
+
+                <div class="operation-card" data-operation="split">
+                    <svg class="operation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 3h5v5"></path>
+                        <path d="M8 3H3v5"></path>
+                        <path d="M12 22v-11"></path>
+                        <path d="m15.5 9.5-7 7"></path>
+                        <path d="m8.5 9.5 7 7"></path>
+                    </svg>
+                    <h3>Split PDF</h3>
+                    <p>Split PDF into multiple files</p>
+                </div>
+
+                <div class="operation-card" data-operation="reorder">
+                    <svg class="operation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <h3>Reorder Pages</h3>
+                    <p>Rearrange pages within PDF</p>
+                </div>
+            </div>
+
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <h3>Selected File</h3>
+                <p id="fileName"></p>
+                <p id="filePages"></p>
+                <button class="clear-btn" id="clearBtn">Clear Selection</button>
+            </div>
+        </main>
+
+        <div class="modal" id="operationModal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "name": "pdf-manipulator-pro",
+  "version": "1.0.0",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "build": "tsc && npm run copy-files",
+    "copy-files": "mkdir -p dist/renderer && cp src/renderer/*.html src/renderer/*.css dist/renderer/",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "package": "electron-builder"
+  },
+  "keywords": [
+    "pdf",
+    "manipulator",
+    "windows",
+    "desktop"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "A desktop application for Windows that enables users to perform various manipulation operations on PDF files",
+  "devDependencies": {
+    "@types/electron": "^1.6.10",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.30",
+    "@typescript-eslint/eslint-plugin": "^7.3.1",
+    "@typescript-eslint/parser": "^7.3.1",
+    "electron": "^29.1.5",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.3"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "build": {
+    "appId": "com.pdfmanipulator.pro",
+    "productName": "PDF Manipulator Pro",
+    "directories": {
+      "output": "dist-app"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable"
+        }
+      ],
+      "publisherName": "PDF Manipulator Pro",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PDF Manipulator Pro"
+    },
+    "portable": {
+      "artifactName": "PDF-Manipulator-Pro-Portable.exe"
+    },
+    "asar": true,
+    "compression": "maximum",
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "description": "Portable Document Format",
+        "role": "Editor"
+      }
+    ]
+  }
+}
